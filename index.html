@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Washa's Mini Closet — Gaborone, Botswana</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --blush:    #f2e0d5;
+  --warm:     #f9f3ee;
+  --deep:     #1a1009;
+  --terracotta: #c0613a;
+  --sand:     #d4a574;
+  --mocha:    #6b3d2e;
+  --soft:     #ede0d7;
+  --rule:     rgba(26,16,9,.1);
+  --rule-md:  rgba(26,16,9,.2);
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--warm);color:var(--deep);font-family:'Jost',sans-serif;font-weight:300;overflow-x:hidden;}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-thumb{background:var(--sand);border-radius:2px;}
+
+/* ══════════════════════════════
+   NAV
+══════════════════════════════ */
+.nav {
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 3rem;height:68px;
+  background:rgba(249,243,238,.93);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--rule);
+  transition:box-shadow .3s;
+}
+.nav.scrolled{box-shadow:0 4px 30px rgba(26,16,9,.06);}
+.nav-logo {
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.5rem;font-weight:600;letter-spacing:.04em;
+  color:var(--deep);text-decoration:none;
+  display:flex;align-items:baseline;gap:.3rem;
+}
+.nav-logo span{color:var(--terracotta);font-style:italic;}
+.nav-links{display:flex;gap:2rem;align-items:center;}
+.nav-links a{
+  font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--deep);text-decoration:none;opacity:.55;
+  transition:opacity .2s;position:relative;
+}
+.nav-links a::after{
+  content:'';position:absolute;bottom:-3px;left:0;right:0;height:1px;
+  background:var(--terracotta);transform:scaleX(0);transition:transform .25s;
+}
+.nav-links a:hover,
+.nav-links a.active{opacity:1;}
+.nav-links a.active::after,
+.nav-links a:hover::after{transform:scaleX(1);}
+.cart-btn{
+  position:relative;background:none;border:none;cursor:pointer;
+  font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--deep);opacity:.7;transition:opacity .2s;
+  display:flex;align-items:center;gap:.4rem;
+}
+.cart-btn:hover{opacity:1;}
+.cart-badge{
+  width:18px;height:18px;border-radius:50%;
+  background:var(--terracotta);color:#fff;
+  font-size:.55rem;display:flex;align-items:center;justify-content:center;
+  font-weight:500;
+}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:.3rem;}
+.hamburger span{width:22px;height:1.5px;background:var(--deep);display:block;transition:.3s;}
+
+/* ══════════════════════════════
+   PAGES — shown/hidden
+══════════════════════════════ */
+.page{display:none;animation:fadeInUp .5s ease both;}
+.page.active{display:block;}
+@keyframes fadeInUp{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:translateY(0);}}
+
+/* ══════════════════════════════
+   HOME PAGE
+══════════════════════════════ */
+.hero{
+  min-height:100vh;
+  display:grid;grid-template-columns:1fr 1fr;
+  padding-top:68px;
+  overflow:hidden;
+}
+.hero-left{
+  display:flex;flex-direction:column;justify-content:center;
+  padding:5rem 4rem 5rem 3rem;
+  position:relative;
+}
+.hero-left::before{
+  content:'';position:absolute;
+  width:380px;height:380px;border-radius:50%;
+  background:radial-gradient(circle,rgba(212,165,116,.25),transparent 70%);
+  top:50%;left:50%;transform:translate(-50%,-50%);
+  pointer-events:none;
+}
+.hero-eyebrow{
+  font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--terracotta);margin-bottom:1.4rem;
+  display:flex;align-items:center;gap:.7rem;
+}
+.hero-eyebrow::before{content:'';width:28px;height:1px;background:var(--terracotta);}
+.hero h1{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(3.2rem,5.5vw,5.5rem);
+  font-weight:300;line-height:1.05;
+  letter-spacing:-.01em;margin-bottom:1.6rem;
+}
+.hero h1 em{font-style:italic;color:var(--terracotta);}
+.hero-sub{
+  font-size:.95rem;line-height:1.8;opacity:.6;max-width:400px;margin-bottom:2.5rem;
+}
+.hero-actions{display:flex;gap:1rem;align-items:center;}
+.btn-primary{
+  background:var(--deep);color:var(--warm);
+  padding:.85rem 2.2rem;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;
+  border:none;cursor:pointer;transition:background .2s,transform .15s;
+  font-family:'Jost',sans-serif;
+}
+.btn-primary:hover{background:var(--terracotta);transform:translateY(-1px);}
+.btn-outline{
+  background:transparent;color:var(--deep);
+  padding:.85rem 2.2rem;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;
+  border:1px solid var(--rule-md);cursor:pointer;transition:border-color .2s,transform .15s;
+  font-family:'Jost',sans-serif;
+}
+.btn-outline:hover{border-color:var(--terracotta);color:var(--terracotta);transform:translateY(-1px);}
+
+.hero-right{
+  background:var(--blush);
+  display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;
+}
+.hero-right::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,var(--blush) 0%,#e8c9b8 100%);
+}
+.hero-illustration{
+  position:relative;z-index:1;
+  width:100%;height:100%;display:flex;align-items:center;justify-content:center;
+}
+.clothes-rack{
+  display:flex;flex-direction:column;align-items:center;gap:1rem;
+  padding:3rem;
+}
+.rack-bar{
+  width:260px;height:3px;background:var(--mocha);border-radius:2px;
+  position:relative;
+}
+.rack-bar::before,.rack-bar::after{
+  content:'';position:absolute;top:-20px;
+  width:2px;height:20px;background:var(--mocha);
+}
+.rack-bar::before{left:50%;transform:translateX(-50%);}
+.hanger-row{display:flex;gap:1.5rem;margin-top:1rem;}
+.hanger{
+  display:flex;flex-direction:column;align-items:center;
+  animation:sway 3s ease-in-out infinite;
+}
+.hanger:nth-child(2){animation-delay:.4s;}
+.hanger:nth-child(3){animation-delay:.8s;}
+@keyframes sway{0%,100%{transform:rotate(-1.5deg);}50%{transform:rotate(1.5deg);}}
+.hanger-hook{width:2px;height:24px;background:var(--mocha);}
+.hanger-shoulder{
+  width:60px;height:18px;border-top:2px solid var(--mocha);border-radius:60px 60px 0 0;
+}
+.garment{
+  width:52px;height:70px;border-radius:4px 4px 6px 6px;
+  position:relative;overflow:hidden;
+}
+.garment::after{
+  content:'';position:absolute;top:6px;left:50%;transform:translateX(-50%);
+  width:28px;height:2px;background:rgba(255,255,255,.3);border-radius:1px;
+}
+.g1{background:linear-gradient(160deg,#8b3a2a,#c0613a);}
+.g2{background:linear-gradient(160deg,#2d2520,#4a3730);}
+.g3{background:linear-gradient(160deg,#c9a882,#b8896a);}
+.hero-badge{
+  position:absolute;bottom:2.5rem;right:2.5rem;
+  width:100px;height:100px;border-radius:50%;
+  background:var(--terracotta);color:white;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;text-align:center;
+  line-height:1.4;font-weight:400;
+  animation:spin-slow 12s linear infinite;
+}
+@keyframes spin-slow{to{transform:rotate(360deg);}}
+
+.home-strips{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);
+}
+.strip{
+  padding:2rem;border-right:1px solid var(--rule);
+  display:flex;align-items:flex-start;gap:1rem;
+}
+.strip:last-child{border-right:none;}
+.strip-icon{font-size:1.4rem;line-height:1;}
+.strip-text h4{font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.3rem;font-weight:500;}
+.strip-text p{font-size:.82rem;opacity:.55;line-height:1.55;}
+
+/* SECTION HEADERS */
+.sec-head{
+  text-align:center;padding:4rem 3rem 2.5rem;
+}
+.sec-eyebrow{font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;color:var(--terracotta);margin-bottom:.8rem;}
+.sec-head h2{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(2rem,3.5vw,3.2rem);font-weight:300;letter-spacing:-.01em;
+}
+.sec-head h2 em{font-style:italic;color:var(--terracotta);}
+
+/* HOME FEATURED PRODUCTS */
+.featured-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:1px;background:var(--rule);
+  margin:0 3rem 4rem;border:1px solid var(--rule);
+}
+.prod-card{
+  background:var(--warm);padding:0;overflow:hidden;
+  transition:transform .3s,box-shadow .3s;cursor:pointer;
+}
+.prod-card:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(26,16,9,.1);z-index:1;}
+.prod-img{
+  height:280px;overflow:hidden;position:relative;
+}
+.prod-img-bg{
+  width:100%;height:100%;
+  transition:transform .4s;
+}
+.prod-card:hover .prod-img-bg{transform:scale(1.04);}
+.prod-info{padding:1.4rem 1.4rem 1.8rem;}
+.prod-cat{font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;opacity:.45;margin-bottom:.4rem;}
+.prod-name{font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-weight:600;margin-bottom:.5rem;}
+.prod-price{font-size:.85rem;color:var(--terracotta);font-weight:500;letter-spacing:.04em;}
+.prod-price-old{text-decoration:line-through;opacity:.4;margin-left:.4rem;color:var(--deep);}
+.prod-actions-row{display:flex;gap:.5rem;margin-top:1rem;}
+.btn-add{
+  flex:1;background:var(--deep);color:var(--warm);
+  border:none;padding:.6rem;font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;
+  cursor:pointer;font-family:'Jost',sans-serif;transition:background .2s;
+}
+.btn-add:hover{background:var(--terracotta);}
+.btn-wish{
+  width:36px;border:1px solid var(--rule-md);background:transparent;cursor:pointer;
+  font-size:.9rem;transition:border-color .2s;
+  display:flex;align-items:center;justify-content:center;
+}
+.btn-wish:hover{border-color:var(--terracotta);}
+
+/* HOME CTA BANNER */
+.cta-banner{
+  margin:0 3rem 5rem;
+  background:var(--deep);color:var(--warm);
+  display:grid;grid-template-columns:1fr auto;
+  align-items:center;gap:2rem;padding:3rem 3.5rem;
+  position:relative;overflow:hidden;
+}
+.cta-banner::before{
+  content:'"';position:absolute;right:3rem;top:-1rem;
+  font-family:'Cormorant Garamond',serif;font-size:12rem;
+  color:rgba(255,255,255,.04);line-height:1;pointer-events:none;
+}
+.cta-banner h3{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:300;margin-bottom:.5rem;}
+.cta-banner p{opacity:.55;font-size:.88rem;line-height:1.6;}
+.btn-light{
+  background:var(--warm);color:var(--deep);
+  padding:.85rem 2.2rem;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;
+  border:none;cursor:pointer;font-family:'Jost',sans-serif;transition:background .2s;
+  white-space:nowrap;flex-shrink:0;
+}
+.btn-light:hover{background:var(--blush);}
+
+/* ══════════════════════════════
+   ABOUT PAGE
+══════════════════════════════ */
+.about-hero{
+  padding:120px 3rem 5rem;
+  display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;
+  border-bottom:1px solid var(--rule);
+}
+.about-img-block{
+  height:480px;background:var(--blush);position:relative;overflow:hidden;border-radius:2px;
+}
+.about-img-inner{
+  width:100%;height:100%;
+  background:linear-gradient(160deg,#e8c9b8,#c9956c 60%,#a06040);
+  display:flex;align-items:center;justify-content:center;
+}
+.about-monogram{
+  font-family:'Cormorant Garamond',serif;
+  font-size:9rem;font-weight:300;color:rgba(255,255,255,.35);font-style:italic;
+  line-height:1;
+}
+.about-badge-float{
+  position:absolute;bottom:-1.5rem;right:-1.5rem;
+  width:120px;height:120px;border-radius:50%;
+  background:var(--terracotta);color:white;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;line-height:1.5;
+}
+.about-badge-float strong{display:block;font-size:1.4rem;font-weight:300;font-family:'Cormorant Garamond',serif;letter-spacing:0;}
+.about-text .eyebrow{font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--terracotta);margin-bottom:1rem;}
+.about-text h2{font-family:'Cormorant Garamond',serif;font-size:3rem;font-weight:300;line-height:1.1;margin-bottom:1.5rem;}
+.about-text h2 em{font-style:italic;color:var(--terracotta);}
+.about-text p{font-size:.92rem;line-height:1.85;opacity:.65;margin-bottom:1.2rem;}
+.about-values{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:1px;background:var(--rule);border:1px solid var(--rule);
+  margin:0 3rem 5rem;
+}
+.value-card{background:var(--warm);padding:2.5rem;}
+.value-num{
+  font-family:'Cormorant Garamond',serif;font-size:3rem;font-weight:300;
+  color:rgba(192,97,58,.2);line-height:1;margin-bottom:.8rem;
+}
+.value-card h4{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:600;margin-bottom:.6rem;}
+.value-card p{font-size:.85rem;line-height:1.7;opacity:.6;}
+
+/* ══════════════════════════════
+   PRODUCTS PAGE
+══════════════════════════════ */
+.products-head{
+  padding:120px 3rem 0;border-bottom:1px solid var(--rule);
+}
+.products-head h1{
+  font-family:'Cormorant Garamond',serif;font-size:clamp(2.5rem,5vw,4.5rem);
+  font-weight:300;letter-spacing:-.02em;margin-bottom:.6rem;
+}
+.products-head h1 em{font-style:italic;color:var(--terracotta);}
+.products-head p{font-size:.9rem;opacity:.55;margin-bottom:2rem;}
+.cat-tabs{display:flex;gap:0;border-top:1px solid var(--rule);}
+.cat-tab{
+  padding:.9rem 1.8rem;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;
+  border:none;background:transparent;cursor:pointer;color:var(--deep);opacity:.5;
+  border-bottom:2px solid transparent;transition:opacity .2s,border-color .2s;
+  font-family:'Jost',sans-serif;
+}
+.cat-tab.active,.cat-tab:hover{opacity:1;border-bottom-color:var(--terracotta);}
+.products-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:1px;background:var(--rule);
+  margin:2rem 3rem 5rem;border:1px solid var(--rule);
+}
+
+/* ══════════════════════════════
+   CART PAGE
+══════════════════════════════ */
+.cart-page{padding:120px 3rem 5rem;}
+.cart-page h1{font-family:'Cormorant Garamond',serif;font-size:3rem;font-weight:300;margin-bottom:.5rem;}
+.cart-page h1 em{font-style:italic;color:var(--terracotta);}
+.cart-layout{display:grid;grid-template-columns:1fr 360px;gap:3rem;margin-top:2.5rem;}
+.cart-items{display:flex;flex-direction:column;gap:0;}
+.cart-item{
+  display:grid;grid-template-columns:90px 1fr auto;gap:1.4rem;
+  padding:1.5rem 0;border-bottom:1px solid var(--rule);align-items:center;
+}
+.cart-item-img{
+  width:90px;height:110px;border-radius:2px;overflow:hidden;flex-shrink:0;
+}
+.cart-item-info h4{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:600;margin-bottom:.3rem;}
+.cart-item-info p{font-size:.78rem;opacity:.5;margin-bottom:.6rem;}
+.qty-row{display:flex;align-items:center;gap:.5rem;}
+.qty-btn{
+  width:28px;height:28px;border:1px solid var(--rule-md);background:transparent;cursor:pointer;
+  font-size:.9rem;display:flex;align-items:center;justify-content:center;
+  transition:border-color .15s;
+}
+.qty-btn:hover{border-color:var(--terracotta);}
+.qty-num{font-size:.85rem;font-weight:500;min-width:20px;text-align:center;}
+.cart-item-price{text-align:right;}
+.cart-item-price .price{font-size:.95rem;font-weight:500;color:var(--terracotta);}
+.remove-btn{
+  display:block;margin-top:.5rem;font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;
+  opacity:.35;background:none;border:none;cursor:pointer;font-family:'Jost',sans-serif;
+  transition:opacity .2s,color .2s;text-align:right;
+}
+.remove-btn:hover{opacity:1;color:var(--terracotta);}
+.cart-empty{
+  text-align:center;padding:5rem 2rem;
+  font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:300;opacity:.4;
+}
+.order-summary{
+  background:var(--blush);padding:2.2rem;height:fit-content;position:sticky;top:90px;
+}
+.order-summary h3{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:600;margin-bottom:1.5rem;}
+.summary-row{
+  display:flex;justify-content:space-between;
+  font-size:.85rem;padding:.5rem 0;border-bottom:1px solid rgba(26,16,9,.08);
+}
+.summary-row.total{
+  font-weight:500;font-size:1rem;padding-top:.9rem;border-bottom:none;margin-top:.4rem;
+  color:var(--terracotta);
+}
+.summary-note{font-size:.72rem;opacity:.45;margin:.8rem 0 1.4rem;line-height:1.55;}
+.promo-row{display:flex;gap:.5rem;margin-bottom:1.5rem;}
+.promo-row input{
+  flex:1;padding:.6rem .8rem;border:1px solid rgba(26,16,9,.15);background:white;
+  font-family:'Jost',sans-serif;font-size:.8rem;outline:none;color:var(--deep);
+}
+.btn-apply{
+  padding:.6rem 1rem;background:var(--deep);color:white;border:none;cursor:pointer;
+  font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;font-family:'Jost',sans-serif;
+}
+
+/* ══════════════════════════════
+   ORDER PAGE
+══════════════════════════════ */
+.order-page{padding:120px 3rem 5rem;max-width:700px;}
+.order-page h1{font-family:'Cormorant Garamond',serif;font-size:3rem;font-weight:300;margin-bottom:.5rem;}
+.order-page h1 em{font-style:italic;color:var(--terracotta);}
+.order-page p.sub{font-size:.88rem;opacity:.55;margin-bottom:2.5rem;line-height:1.65;}
+.form-section{margin-bottom:2rem;}
+.form-section-title{
+  font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;
+  border-bottom:1px solid var(--rule);padding-bottom:.7rem;margin-bottom:1.3rem;
+  opacity:.5;
+}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.form-grid.full{grid-template-columns:1fr;}
+.field{display:flex;flex-direction:column;gap:.4rem;}
+.field label{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;opacity:.5;}
+.field input,.field select,.field textarea{
+  padding:.75rem 1rem;border:1px solid var(--rule-md);background:white;
+  font-family:'Jost',sans-serif;font-size:.9rem;color:var(--deep);outline:none;
+  transition:border-color .2s;border-radius:0;
+}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--terracotta);}
+.field textarea{resize:vertical;min-height:90px;}
+.payment-options{display:flex;flex-direction:column;gap:.7rem;}
+.pay-option{
+  display:flex;align-items:center;gap:.9rem;
+  padding:1rem 1.2rem;border:1px solid var(--rule-md);cursor:pointer;
+  transition:border-color .2s,background .2s;background:white;
+}
+.pay-option:hover{border-color:var(--terracotta);}
+.pay-option.selected{border-color:var(--terracotta);background:rgba(192,97,58,.05);}
+.pay-radio{width:16px;height:16px;border-radius:50%;border:2px solid var(--rule-md);flex-shrink:0;position:relative;}
+.pay-option.selected .pay-radio{border-color:var(--terracotta);}
+.pay-option.selected .pay-radio::after{
+  content:'';position:absolute;inset:2px;border-radius:50%;background:var(--terracotta);
+}
+.pay-label{font-size:.85rem;font-weight:400;}
+.pay-label span{display:block;font-size:.72rem;opacity:.45;margin-top:.1rem;}
+.order-confirm-box{
+  background:var(--blush);padding:2rem;margin-top:2rem;
+  border-left:3px solid var(--terracotta);
+}
+.order-confirm-box h4{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:600;margin-bottom:.5rem;}
+.order-confirm-box p{font-size:.84rem;opacity:.6;line-height:1.65;}
+
+/* ══════════════════════════════
+   FEEDBACK PAGE
+══════════════════════════════ */
+.feedback-page{padding:120px 3rem 5rem;max-width:700px;}
+.feedback-page h1{font-family:'Cormorant Garamond',serif;font-size:3rem;font-weight:300;margin-bottom:.5rem;}
+.feedback-page h1 em{font-style:italic;color:var(--terracotta);}
+.star-rating{display:flex;gap:.3rem;margin:.5rem 0 1.5rem;}
+.star{
+  font-size:1.8rem;cursor:pointer;color:var(--rule-md);
+  transition:color .15s,transform .15s;
+}
+.star:hover,.star.active{color:var(--sand);transform:scale(1.1);}
+.rating-label{font-size:.78rem;opacity:.45;margin-left:.4rem;align-self:center;}
+.tag-options{display:flex;flex-wrap:wrap;gap:.5rem;margin:.5rem 0 1.5rem;}
+.tag-opt{
+  padding:.4rem 1rem;border:1px solid var(--rule-md);font-size:.72rem;letter-spacing:.08em;
+  text-transform:uppercase;cursor:pointer;transition:background .15s,border-color .15s,color .15s;
+  background:white;
+}
+.tag-opt:hover,.tag-opt.selected{background:var(--terracotta);border-color:var(--terracotta);color:white;}
+.success-msg{
+  background:rgba(61,107,55,.1);border-left:3px solid var(--sage,#3d6b37);
+  padding:1.2rem 1.5rem;margin-top:1.5rem;display:none;
+}
+.success-msg p{font-size:.88rem;color:#3d6b37;}
+.success-msg.show{display:block;}
+
+/* ══════════════════════════════
+   CONTACT PAGE
+══════════════════════════════ */
+.contact-page{padding:120px 3rem 5rem;}
+.contact-layout{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start;}
+.contact-info h1{font-family:'Cormorant Garamond',serif;font-size:3.5rem;font-weight:300;line-height:1.1;margin-bottom:1rem;}
+.contact-info h1 em{font-style:italic;color:var(--terracotta);}
+.contact-info p{font-size:.9rem;opacity:.6;line-height:1.75;margin-bottom:2.5rem;}
+.contact-detail{display:flex;flex-direction:column;gap:1.5rem;}
+.c-item{display:flex;gap:1rem;align-items:flex-start;}
+.c-icon{
+  width:40px;height:40px;border-radius:50%;background:var(--blush);
+  display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;
+}
+.c-text h5{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;opacity:.4;margin-bottom:.25rem;}
+.c-text p{font-size:.9rem;line-height:1.55;}
+.social-row{display:flex;gap:.7rem;margin-top:2rem;}
+.social-btn{
+  width:40px;height:40px;border:1px solid var(--rule-md);
+  display:flex;align-items:center;justify-content:center;
+  font-size:.85rem;cursor:pointer;transition:border-color .2s,background .2s;
+  text-decoration:none;color:var(--deep);
+}
+.social-btn:hover{border-color:var(--terracotta);background:var(--terracotta);color:white;}
+.contact-form-wrap{background:var(--blush);padding:2.8rem;}
+.contact-form-wrap h3{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:600;margin-bottom:1.5rem;}
+
+/* ══════════════════════════════
+   FOOTER
+══════════════════════════════ */
+footer{
+  background:var(--deep);color:rgba(249,243,238,.85);
+  padding:4rem 3rem 2rem;
+  display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;
+}
+footer h4{
+  font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:600;margin-bottom:.3rem;
+}
+footer h4 span{color:var(--sand);font-style:italic;}
+.footer-tagline{font-size:.8rem;opacity:.4;margin-bottom:1.5rem;line-height:1.6;}
+.footer-col-head{font-size:.65rem;letter-spacing:.18em;text-transform:uppercase;opacity:.35;margin-bottom:.9rem;}
+footer ul{list-style:none;display:flex;flex-direction:column;gap:.5rem;}
+footer ul li a{font-size:.84rem;opacity:.55;text-decoration:none;color:inherit;transition:opacity .2s;}
+footer ul li a:hover{opacity:1;}
+.footer-bottom{
+  background:var(--deep);padding:1.2rem 3rem;
+  border-top:1px solid rgba(249,243,238,.08);
+  display:flex;justify-content:space-between;align-items:center;
+}
+.footer-bottom p{font-size:.68rem;opacity:.3;letter-spacing:.08em;}
+
+/* ══════════════════════════════
+   TOAST NOTIFICATION
+══════════════════════════════ */
+.toast{
+  position:fixed;bottom:2rem;right:2rem;
+  background:var(--deep);color:var(--warm);
+  padding:1rem 1.5rem;z-index:999;
+  display:flex;align-items:center;gap:.7rem;
+  font-size:.8rem;letter-spacing:.06em;
+  transform:translateY(4rem);opacity:0;
+  transition:transform .4s,opacity .4s;
+  pointer-events:none;
+  max-width:300px;
+}
+.toast.show{transform:translateY(0);opacity:1;}
+.toast-icon{font-size:1rem;}
+
+/* ══════════════════════════════
+   RESPONSIVE
+══════════════════════════════ */
+@media(max-width:900px){
+  .nav{padding:0 1.5rem;}
+  .nav-links{display:none;}
+  .hamburger{display:flex;}
+  .hero{grid-template-columns:1fr;}
+  .hero-right{min-height:300px;}
+  .hero-left{padding:4rem 1.5rem 2.5rem;}
+  .home-strips{grid-template-columns:1fr;}
+  .strip{border-right:none;border-bottom:1px solid var(--rule);}
+  .featured-grid,.products-grid{grid-template-columns:1fr 1fr;margin:0 1.5rem 3rem;}
+  .cta-banner{margin:0 1.5rem 3rem;grid-template-columns:1fr;gap:1.2rem;}
+  .cart-layout{grid-template-columns:1fr;}
+  .about-hero{grid-template-columns:1fr;padding:100px 1.5rem 3rem;gap:2rem;}
+  .about-values{grid-template-columns:1fr;margin:0 1.5rem 3rem;}
+  .contact-layout{grid-template-columns:1fr;}
+  .form-grid{grid-template-columns:1fr;}
+  footer{grid-template-columns:1fr 1fr;padding:3rem 1.5rem 1.5rem;}
+  .footer-bottom{padding:1rem 1.5rem;flex-direction:column;gap:.5rem;text-align:center;}
+  .cart-page,.order-page,.feedback-page,.contact-page,.products-head{padding-left:1.5rem;padding-right:1.5rem;}
+  .sec-head{padding:3rem 1.5rem 2rem;}
+}
+@media(max-width:600px){
+  .featured-grid,.products-grid{grid-template-columns:1fr;}
+  footer{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- TOAST -->
+<div class="toast" id="toast"><span class="toast-icon">🛍️</span><span id="toastMsg">Added to cart!</span></div>
+
+<!-- NAV -->
+<nav class="nav" id="mainNav">
+  <a href="#" class="nav-logo" onclick="showPage('home')">Washa's <span>Mini Closet</span></a>
+  <div class="nav-links">
+    <a href="#" onclick="showPage('home')" class="active" id="nav-home">Home</a>
+    <a href="#" onclick="showPage('about')" id="nav-about">About</a>
+    <a href="#" onclick="showPage('products')" id="nav-products">Shop</a>
+    <a href="#" onclick="showPage('order')" id="nav-order">Order</a>
+    <a href="#" onclick="showPage('feedback')" id="nav-feedback">Feedback</a>
+    <a href="#" onclick="showPage('contact')" id="nav-contact">Contact</a>
+    <button class="cart-btn" onclick="showPage('cart')">
+      🛒 Cart <span class="cart-badge" id="cartBadge">0</span>
+    </button>
+  </div>
+  <div class="hamburger" id="hamburger" onclick="toggleMobileMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- MOBILE MENU (hidden by default) -->
+<div id="mobileMenu" style="display:none;position:fixed;top:68px;left:0;right:0;background:rgba(249,243,238,.97);backdrop-filter:blur(10px);z-index:190;padding:1.5rem;border-bottom:1px solid var(--rule);flex-direction:column;gap:.2rem;">
+  <a href="#" onclick="showPage('home');toggleMobileMenu()" style="display:block;padding:.7rem 0;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;color:var(--deep);border-bottom:1px solid var(--rule);opacity:.7;">Home</a>
+  <a href="#" onclick="showPage('about');toggleMobileMenu()" style="display:block;padding:.7rem 0;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;color:var(--deep);border-bottom:1px solid var(--rule);opacity:.7;">About</a>
+  <a href="#" onclick="showPage('products');toggleMobileMenu()" style="display:block;padding:.7rem 0;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;color:var(--deep);border-bottom:1px solid var(--rule);opacity:.7;">Shop</a>
+  <a href="#" onclick="showPage('order');toggleMobileMenu()" style="display:block;padding:.7rem 0;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;color:var(--deep);border-bottom:1px solid var(--rule);opacity:.7;">Order</a>
+  <a href="#" onclick="showPage('feedback');toggleMobileMenu()" style="display:block;padding:.7rem 0;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;color:var(--deep);border-bottom:1px solid var(--rule);opacity:.7;">Feedback</a>
+  <a href="#" onclick="showPage('contact');toggleMobileMenu()" style="display:block;padding:.7rem 0;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;color:var(--deep);opacity:.7;">Contact</a>
+</div>
+
+<!-- ══════ HOME ══════ -->
+<div class="page active" id="page-home">
+  <div class="hero">
+    <div class="hero-left">
+      <div class="hero-eyebrow">Gaborone, Botswana</div>
+      <h1>Dress with<br><em>Intention.</em><br>Live with Style.</h1>
+      <p class="hero-sub">Curated fashion for the modern Motswana woman. Carefully selected pieces that blend contemporary style with everyday wearability.</p>
+      <div class="hero-actions">
+        <button class="btn-primary" onclick="showPage('products')">Shop the Collection</button>
+        <button class="btn-outline" onclick="showPage('about')">Our Story</button>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-illustration">
+        <div class="clothes-rack">
+          <div class="rack-bar"></div>
+          <div class="hanger-row">
+            <div class="hanger">
+              <div class="hanger-hook"></div>
+              <div class="hanger-shoulder"></div>
+              <div class="garment g1"></div>
+            </div>
+            <div class="hanger">
+              <div class="hanger-hook"></div>
+              <div class="hanger-shoulder"></div>
+              <div class="garment g2"></div>
+            </div>
+            <div class="hanger">
+              <div class="hanger-hook"></div>
+              <div class="hanger-shoulder"></div>
+              <div class="garment g3"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-badge">Botswana<br>Only<br>✦</div>
+    </div>
+  </div>
+
+  <div class="home-strips">
+    <div class="strip"><div class="strip-icon">🚚</div><div class="strip-text"><h4>Delivery in Botswana</h4><p>We deliver across Gaborone and major towns. Fast and reliable.</p></div></div>
+    <div class="strip"><div class="strip-icon">✨</div><div class="strip-text"><h4>Curated Pieces</h4><p>Every item hand-picked for quality, fit, and everyday style.</p></div></div>
+    <div class="strip"><div class="strip-icon">💬</div><div class="strip-text"><h4>Personal Service</h4><p>Chat with Washa directly for styling advice or sizing help.</p></div></div>
+  </div>
+
+  <div class="sec-head">
+    <div class="sec-eyebrow">New Arrivals</div>
+    <h2>Fresh <em>Picks</em> for You</h2>
+  </div>
+  <div class="featured-grid">
+    <div class="prod-card" onclick="showPage('products')">
+      <div class="prod-img"><div class="prod-img-bg" style="background:linear-gradient(160deg,#c0613a,#8b3a2a);display:flex;align-items:center;justify-content:center;"><span style="font-size:4rem;">👗</span></div></div>
+      <div class="prod-info"><div class="prod-cat">Dresses</div><div class="prod-name">Terracotta Wrap Dress</div><div class="prod-price">P 380 <span class="prod-price-old">P 450</span></div><div class="prod-actions-row"><button class="btn-add" onclick="event.stopPropagation();addToCart('Terracotta Wrap Dress','P 380')">Add to Cart</button><button class="btn-wish">♡</button></div></div>
+    </div>
+    <div class="prod-card" onclick="showPage('products')">
+      <div class="prod-img"><div class="prod-img-bg" style="background:linear-gradient(160deg,#2d2520,#5c4030);display:flex;align-items:center;justify-content:center;"><span style="font-size:4rem;">👚</span></div></div>
+      <div class="prod-info"><div class="prod-cat">Tops</div><div class="prod-name">Classic Mocha Blouse</div><div class="prod-price">P 220</div><div class="prod-actions-row"><button class="btn-add" onclick="event.stopPropagation();addToCart('Classic Mocha Blouse','P 220')">Add to Cart</button><button class="btn-wish">♡</button></div></div>
+    </div>
+    <div class="prod-card" onclick="showPage('products')">
+      <div class="prod-img"><div class="prod-img-bg" style="background:linear-gradient(160deg,#d4a574,#c49060);display:flex;align-items:center;justify-content:center;"><span style="font-size:4rem;">👖</span></div></div>
+      <div class="prod-info"><div class="prod-cat">Bottoms</div><div class="prod-name">High-Waist Sand Trousers</div><div class="prod-price">P 290</div><div class="prod-actions-row"><button class="btn-add" onclick="event.stopPropagation();addToCart('High-Waist Sand Trousers','P 290')">Add to Cart</button><button class="btn-wish">♡</button></div></div>
+    </div>
+  </div>
+
+  <div class="cta-banner">
+    <div><h3>Style for every occasion.</h3><p>From office looks to weekend outfits — Washa's Mini Closet has you covered. Shop now and get free delivery on orders over P500 within Gaborone.</p></div>
+    <button class="btn-light" onclick="showPage('products')">Browse All Items →</button>
+  </div>
+
+  <footer>
+    <div><h4>Washa's <span>Mini Closet</span></h4><p class="footer-tagline">Curated fashion for the modern Motswana woman. Based in Gaborone, delivering across Botswana.</p></div>
+    <div><div class="footer-col-head">Shop</div><ul><li><a href="#" onclick="showPage('products')">All Products</a></li><li><a href="#" onclick="showPage('products')">New Arrivals</a></li><li><a href="#" onclick="showPage('products')">Dresses</a></li><li><a href="#" onclick="showPage('products')">Tops & Blouses</a></li></ul></div>
+    <div><div class="footer-col-head">Info</div><ul><li><a href="#" onclick="showPage('about')">About Washa</a></li><li><a href="#" onclick="showPage('order')">How to Order</a></li><li><a href="#" onclick="showPage('feedback')">Leave Feedback</a></li></ul></div>
+    <div><div class="footer-col-head">Contact</div><ul><li><a href="#">+267 7X XXX XXX</a></li><li><a href="#">washas@email.co.bw</a></li><li><a href="#">Gaborone, BW</a></li></ul></div>
+  </footer>
+  <div class="footer-bottom"><p>© 2025 Washa's Mini Closet · Gaborone, Botswana</p><p>Selling in Botswana only</p></div>
+</div>
+
+<!-- ══════ ABOUT ══════ -->
+<div class="page" id="page-about">
+  <div class="about-hero">
+    <div class="about-img-block">
+      <div class="about-img-inner"><div class="about-monogram">W</div></div>
+      <div class="about-badge-float"><strong>Since</strong>2022</div>
+    </div>
+    <div class="about-text">
+      <div class="eyebrow">Our Story</div>
+      <h2>Small <em>closet,</em><br>big dreams.</h2>
+      <p>Washa's Mini Closet started as a passion project from a single wardrobe in Gaborone. Washa, the founder, believed that every woman in Botswana deserves access to beautiful, well-made clothes without having to travel far or spend a fortune.</p>
+      <p>What began as selling to friends and family quickly grew into a beloved local boutique brand — with customers across Gaborone, Francistown, Maun, and beyond. Every piece is hand-selected by Washa herself, with a focus on flattering cuts, quality fabrics, and styles that work for real life.</p>
+      <p>We are proudly Botswana-based and serve Botswana only — because local love comes first.</p>
+      <button class="btn-primary" onclick="showPage('products')">Explore the Collection</button>
+    </div>
+  </div>
+  <div class="about-values">
+    <div class="value-card"><div class="value-num">01</div><h4>Quality First</h4><p>Every garment is inspected before it reaches you. No compromises on fabric, stitching, or fit.</p></div>
+    <div class="value-card"><div class="value-num">02</div><h4>Made for You</h4><p>Styles chosen for the Motswana lifestyle — versatile, flattering, and seasonally appropriate.</p></div>
+    <div class="value-card"><div class="value-num">03</div><h4>Local Love</h4><p>We are a proudly Botswana business. Every purchase supports a Gaborone entrepreneur.</p></div>
+    <div class="value-card"><div class="value-num">04</div><h4>Personal Touch</h4><p>Washa is always available for styling advice, size guidance, and to help you find your perfect look.</p></div>
+  </div>
+  <footer>
+    <div><h4>Washa's <span>Mini Closet</span></h4><p class="footer-tagline">Curated fashion for the modern Motswana woman.</p></div>
+    <div><div class="footer-col-head">Shop</div><ul><li><a href="#" onclick="showPage('products')">All Products</a></li><li><a href="#" onclick="showPage('products')">New Arrivals</a></li></ul></div>
+    <div><div class="footer-col-head">Info</div><ul><li><a href="#" onclick="showPage('order')">How to Order</a></li><li><a href="#" onclick="showPage('contact')">Contact Us</a></li></ul></div>
+    <div><div class="footer-col-head">Connect</div><ul><li><a href="#">Instagram</a></li><li><a href="#">WhatsApp</a></li><li><a href="#">Facebook</a></li></ul></div>
+  </footer>
+  <div class="footer-bottom"><p>© 2025 Washa's Mini Closet · Gaborone, Botswana</p><p>Selling in Botswana only</p></div>
+</div>
+
+<!-- ══════ PRODUCTS ══════ -->
+<div class="page" id="page-products">
+  <div class="products-head">
+    <h1>The <em>Collection</em></h1>
+    <p>All items available for delivery across Botswana. Prices in Botswana Pula (P).</p>
+    <div class="cat-tabs">
+      <button class="cat-tab active" onclick="filterCat(this,'all')">All Items</button>
+      <button class="cat-tab" onclick="filterCat(this,'dresses')">Dresses</button>
+      <button class="cat-tab" onclick="filterCat(this,'tops')">Tops & Blouses</button>
+      <button class="cat-tab" onclick="filterCat(this,'bottoms')">Bottoms</button>
+      <button class="cat-tab" onclick="filterCat(this,'sets')">Sets & Co-ords</button>
+      <button class="cat-tab" onclick="filterCat(this,'sale')">On Sale</button>
+    </div>
+  </div>
+  <div class="products-grid" id="productsGrid">
+
+    <div class="prod-card" data-cat="dresses">
+      <div class="prod-img"><div class="prod-img-bg" style="background:linear-gradient(160deg,#c0613a,#8b3a2a);display:flex;align-items:center;justify-content:center;height:100%;"><span style="font-size:4.5rem;">👗</span></div></div>
+      <div class="prod-info"><div class="prod-cat">Dresses</div><div class="prod-name">Terracotta Wrap Dress</div><div class="prod-price">P 380 <span class="prod-price-old">P 450</span></div><div class="prod-actions-row"><button class="btn-add" onclick="addToCart('Terracotta Wrap Dress','P 380')">Add to Cart</button><button class="btn-wish">♡</button></div></div>
+    </div>
+
+    <div class="prod-card" data-cat="tops">
+      <div class="prod-img"><div class="prod-img-bg" style="background:linear-gradient(160deg,#2d2520,#5c4030);display:flex;align-items:center;justify-content:center;height:100%;"><span style="font-size:4.5rem;">👚</span></div></div>
+      <div class="prod-info"><div class="prod-cat">Tops</div><div class="prod-name">Classic Mocha Blouse</div><div class="prod-price">P 220</div><div class="prod-actions-row"><button class="btn-add" onclick="addToCart('Classic Mocha Blouse','P 220')">Add to Cart</button><button class="btn-wish">♡</button></div></div>
+    </div>
+
+    <div class="prod-card" data-cat="bottoms">
+      <div class="prod-img"><div class="prod-img-bg" style="background:linear-gradient(160deg,#d4a574,#c49060);display:flex;align-items:center;justify-content:center;height:100%;"><span style="font-size:4.5rem;">👖</span></div></div>
+      <div class="prod-info"><div class="prod-cat">Bottoms</div><div class="prod-name">High-Waist Sand Trousers</div><div class="prod-price">P 290</div><div class="prod-actions-row"><button class="btn-add" onclick="addToCart('High-Waist Sand Trousers','P 290')">Add to Cart</button><button class="btn-wish">♡</button></div></div>
+    </div>
+
+    <div class="prod-card" data-cat="dresses sale">
+      <div class="prod-img"><div class="prod-img-bg" style="background:linear-gradient(160deg,#8b3a6a,#5c2040);display:flex;align-items:center;justify-content:center;height:100%;"><span style="font-size:4.5rem;">👘</span></div></div>
+      <div class="prod-info"><div class="prod-cat">Dresses · Sale</div><div class="prod-name">Plum Midi Dress</div><div class="prod-price">P 310 <span class="prod-price-old">P 420</span></div><div class="prod-actions-row"><button class="btn-add" onclick="addToCart('Plum Midi Dress','P 310')">Add to Cart</button><button class="btn-wish">♡</button></div></div>
+    </div>
+
+    <div class="prod-card" data-cat="sets">
+      <div class="prod-img"><div class="prod-img-bg" style="background:linear-gradient(160deg,#3a6b5c,#254535);display:flex;align-items:center;justify-content:center;height:100%;"><span style="font-size:4.5rem;">🧥</span></div></div>
+      <div class="prod-info"><div class="prod-cat">Sets & Co-ords</div><div class="prod-name">Forest Two-Piece Set</div><div class="prod-price">P 520</div><div class="prod-actions-row"><button class="btn-add" onclick="addToCart('Forest Two-Piece Set','P 520')">Add to Cart</button><button class="btn-wish">♡</button></div></div>
+    </div>
+
+    <div class="prod-card" data-cat="tops sale">
+      <div class="prod-img"><div class="prod-img-bg" style="background:linear-gradient(160deg,#e8d0a8,#c9a878);display:flex;align-items:center;justify-content:center;height:100%;"><span style="font-size:4.5rem;">👕</span></div></div>
+      <div class="prod-info"><div class="prod-cat">Tops · Sale</div><div class="prod-name">Cream Puff-Sleeve Top</div><div class="prod-price">P 155 <span class="prod-price-old">P 200</span></div><div class="prod-actions-row"><button class="btn-add" onclick="addToCart('Cream Puff-Sleeve Top','P 155')">Add to Cart</button><button class="btn-wish">♡</button></div></div>
+    </div>
+
+    <div class="prod-card" data-cat="dresses">
+      <div class="prod-img"><div class="prod-img-bg" style="background:linear-gradient(160deg,#1a2a4a,#2a3a6a);display:flex;align-items:center;justify-content:center;height:100%;"><span style="font-size:4.5rem;">🩱</span></div></div>
+      <div class="prod-info"><div class="prod-cat">Dresses</div><div class="prod-name">Navy Evening Dress</div><div class="prod-price">P 480</div><div class="prod-actions-row"><button class="btn-add" onclick="addToCart('Navy Evening Dress','P 480')">Add to Cart</button><button class="btn-wish">♡</button></div></div>
+    </div>
+
+    <div class="prod-card" data-cat="bottoms">
+      <div class="prod-img"><div class="prod-img-bg" style="background:linear-gradient(160deg,#4a3820,#2a2010);display:flex;align-items:center;justify-content:center;height:100%;"><span style="font-size:4.5rem;">🩲</span></div></div>
+      <div class="prod-info"><div class="prod-cat">Bottoms</div><div class="prod-name">Chocolate Wrap Skirt</div><div class="prod-price">P 245</div><div class="prod-actions-row"><button class="btn-add" onclick="addToCart('Chocolate Wrap Skirt','P 245')">Add to Cart</button><button class="btn-wish">♡</button></div></div>
+    </div>
+
+    <div class="prod-card" data-cat="sets">
+      <div class="prod-img"><div class="prod-img-bg" style="background:linear-gradient(160deg,#c0613a,#a04828);display:flex;align-items:center;justify-content:center;height:100%;"><span style="font-size:4.5rem;">🎽</span></div></div>
+      <div class="prod-info"><div class="prod-cat">Sets & Co-ords</div><div class="prod-name">Rust Linen Co-ord Set</div><div class="prod-price">P 560</div><div class="prod-actions-row"><button class="btn-add" onclick="addToCart('Rust Linen Co-ord Set','P 560')">Add to Cart</button><button class="btn-wish">♡</button></div></div>
+    </div>
+
+  </div>
+  <footer>
+    <div><h4>Washa's <span>Mini Closet</span></h4><p class="footer-tagline">Curated fashion for the modern Motswana woman.</p></div>
+    <div><div class="footer-col-head">Navigate</div><ul><li><a href="#" onclick="showPage('home')">Home</a></li><li><a href="#" onclick="showPage('about')">About</a></li><li><a href="#" onclick="showPage('order')">Order</a></li></ul></div>
+    <div><div class="footer-col-head">Help</div><ul><li><a href="#" onclick="showPage('contact')">Contact</a></li><li><a href="#" onclick="showPage('feedback')">Feedback</a></li></ul></div>
+    <div><div class="footer-col-head">Contact</div><ul><li><a href="#">+267 7X XXX XXX</a></li><li><a href="#">Gaborone, BW</a></li></ul></div>
+  </footer>
+  <div class="footer-bottom"><p>© 2025 Washa's Mini Closet · Gaborone, Botswana</p><p>Selling in Botswana only</p></div>
+</div>
+
+<!-- ══════ CART ══════ -->
+<div class="page" id="page-cart">
+  <div class="cart-page">
+    <h1>Your <em>Cart</em></h1>
+    <p style="font-size:.88rem;opacity:.55;margin-top:.3rem;">Delivery available across Botswana only.</p>
+    <div class="cart-layout">
+      <div>
+        <div class="cart-items" id="cartItems"></div>
+        <div class="cart-empty" id="cartEmpty" style="display:none;">Your cart is empty ✦</div>
+      </div>
+      <div class="order-summary">
+        <h3>Order Summary</h3>
+        <div class="summary-row"><span>Subtotal</span><span id="cartSubtotal">P 0</span></div>
+        <div class="summary-row"><span>Delivery (Gaborone)</span><span>P 50</span></div>
+        <div class="summary-row"><span>Discount</span><span>—</span></div>
+        <div class="summary-row total"><span>Total</span><span id="cartTotal">P 50</span></div>
+        <p class="summary-note">Free delivery on orders over P500 within Gaborone. Other towns: delivery fees apply.</p>
+        <div class="promo-row">
+          <input type="text" placeholder="Promo code">
+          <button class="btn-apply">Apply</button>
+        </div>
+        <button class="btn-primary" style="width:100%;" onclick="showPage('order')">Proceed to Order →</button>
+      </div>
+    </div>
+  </div>
+  <footer>
+    <div><h4>Washa's <span>Mini Closet</span></h4><p class="footer-tagline">Gaborone, Botswana.</p></div>
+    <div><div class="footer-col-head">Shop</div><ul><li><a href="#" onclick="showPage('products')">All Products</a></li></ul></div>
+    <div><div class="footer-col-head">Help</div><ul><li><a href="#" onclick="showPage('contact')">Contact</a></li></ul></div>
+    <div></div>
+  </footer>
+  <div class="footer-bottom"><p>© 2025 Washa's Mini Closet</p><p>Botswana only</p></div>
+</div>
+
+<!-- ══════ ORDER ══════ -->
+<div class="page" id="page-order">
+  <div class="order-page">
+    <h1>Place Your <em>Order</em></h1>
+    <p class="sub">Fill in your details below. We deliver across Botswana. Once submitted, Washa will confirm your order via WhatsApp or phone within 24 hours.</p>
+
+    <div class="form-section">
+      <div class="form-section-title">Personal Details</div>
+      <div class="form-grid">
+        <div class="field"><label>First Name</label><input type="text" placeholder="e.g. Boitumelo"></div>
+        <div class="field"><label>Last Name</label><input type="text" placeholder="e.g. Kgosi"></div>
+        <div class="field"><label>Phone Number</label><input type="tel" placeholder="+267 7X XXX XXX"></div>
+        <div class="field"><label>WhatsApp Number</label><input type="tel" placeholder="+267 7X XXX XXX"></div>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <div class="form-section-title">Delivery Address</div>
+      <div class="form-grid">
+        <div class="field"><label>Town / City</label>
+          <select>
+            <option value="">Select town</option>
+            <option>Gaborone</option>
+            <option>Francistown</option>
+            <option>Maun</option>
+            <option>Kasane</option>
+            <option>Serowe</option>
+            <option>Palapye</option>
+            <option>Mochudi</option>
+            <option>Lobatse</option>
+            <option>Kanye</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="field"><label>Area / Suburb</label><input type="text" placeholder="e.g. Block 6, Phakalane"></div>
+        <div class="field" style="grid-column:1/-1;"><label>Street / Plot / Landmark</label><input type="text" placeholder="e.g. Plot 4523, near Riverwalk Mall"></div>
+        <div class="field" style="grid-column:1/-1;"><label>Delivery Notes (optional)</label><textarea placeholder="Any special instructions for finding your place…"></textarea></div>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <div class="form-section-title">Items to Order</div>
+      <div class="form-grid full">
+        <div class="field"><label>Item(s) & Sizes</label><textarea placeholder="e.g. Terracotta Wrap Dress – Size M, Mocha Blouse – Size L…" style="min-height:110px;"></textarea></div>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <div class="form-section-title">Payment Method</div>
+      <div class="payment-options">
+        <div class="pay-option selected" onclick="selectPay(this)">
+          <div class="pay-radio"></div>
+          <div class="pay-label">Orange Money / MyZaka <span>Pay via mobile money before delivery</span></div>
+        </div>
+        <div class="pay-option" onclick="selectPay(this)">
+          <div class="pay-radio"></div>
+          <div class="pay-label">Cash on Delivery <span>Pay cash when you receive your order (Gaborone only)</span></div>
+        </div>
+        <div class="pay-option" onclick="selectPay(this)">
+          <div class="pay-radio"></div>
+          <div class="pay-label">Bank Transfer <span>FNB / Standard Bank — details provided on confirmation</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="order-confirm-box">
+      <h4>What happens next?</h4>
+      <p>After submitting, Washa will contact you within 24 hours on WhatsApp or phone to confirm your order, share payment details (if applicable), and arrange delivery. Delivery typically takes 1–3 business days within Gaborone.</p>
+    </div>
+
+    <button class="btn-primary" style="margin-top:2rem;width:100%;padding:1rem;" onclick="submitOrder()">Submit Order ✦</button>
+    <div class="success-msg" id="orderSuccess">
+      <p>✓ Your order has been submitted! Washa will contact you on WhatsApp within 24 hours to confirm. Thank you for shopping with Washa's Mini Closet! 🛍️</p>
+    </div>
+  </div>
+  <footer>
+    <div><h4>Washa's <span>Mini Closet</span></h4><p class="footer-tagline">Gaborone, Botswana.</p></div>
+    <div><div class="footer-col-head">Shop</div><ul><li><a href="#" onclick="showPage('products')">Browse Products</a></li><li><a href="#" onclick="showPage('cart')">View Cart</a></li></ul></div>
+    <div><div class="footer-col-head">Help</div><ul><li><a href="#" onclick="showPage('contact')">Contact</a></li><li><a href="#" onclick="showPage('feedback')">Feedback</a></li></ul></div>
+    <div></div>
+  </footer>
+  <div class="footer-bottom"><p>© 2025 Washa's Mini Closet</p><p>Botswana only</p></div>
+</div>
+
+<!-- ══════ FEEDBACK ══════ -->
+<div class="page" id="page-feedback">
+  <div class="feedback-page">
+    <h1>Share your <em>Experience</em></h1>
+    <p style="font-size:.9rem;opacity:.6;line-height:1.75;margin:.5rem 0 2rem;">Your feedback helps Washa improve and means the world to a small business. Thank you for taking the time! 💛</p>
+
+    <div class="form-section">
+      <div class="form-section-title">Your Details</div>
+      <div class="form-grid">
+        <div class="field"><label>Your Name</label><input type="text" placeholder="e.g. Lesego"></div>
+        <div class="field"><label>Order Reference (optional)</label><input type="text" placeholder="e.g. #ORD-0042"></div>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <div class="form-section-title">Overall Rating</div>
+      <div style="font-size:.82rem;opacity:.55;margin-bottom:.4rem;">How would you rate your experience?</div>
+      <div class="star-rating" id="starRating">
+        <span class="star" data-val="1" onclick="rateStar(1)">★</span>
+        <span class="star" data-val="2" onclick="rateStar(2)">★</span>
+        <span class="star" data-val="3" onclick="rateStar(3)">★</span>
+        <span class="star" data-val="4" onclick="rateStar(4)">★</span>
+        <span class="star" data-val="5" onclick="rateStar(5)">★</span>
+        <span class="rating-label" id="ratingLabel">Click to rate</span>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <div class="form-section-title">What did you love?</div>
+      <div class="tag-options" id="tagOptions">
+        <div class="tag-opt" onclick="toggleTag(this)">Fast Delivery</div>
+        <div class="tag-opt" onclick="toggleTag(this)">Great Quality</div>
+        <div class="tag-opt" onclick="toggleTag(this)">Good Prices</div>
+        <div class="tag-opt" onclick="toggleTag(this)">Friendly Service</div>
+        <div class="tag-opt" onclick="toggleTag(this)">Packaging</div>
+        <div class="tag-opt" onclick="toggleTag(this)">Product Selection</div>
+        <div class="tag-opt" onclick="toggleTag(this)">True to Size</div>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <div class="form-section-title">Your Comments</div>
+      <div class="form-grid full">
+        <div class="field"><label>Tell us more</label><textarea placeholder="What did you think of your order? Any suggestions for improvement?" style="min-height:130px;"></textarea></div>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <div class="form-section-title">Would you recommend us?</div>
+      <div style="display:flex;gap:.7rem;margin-top:.3rem;">
+        <button class="tag-opt" onclick="toggleTag(this)">Yes, definitely! 💛</button>
+        <button class="tag-opt" onclick="toggleTag(this)">Maybe</button>
+        <button class="tag-opt" onclick="toggleTag(this)">Not yet</button>
+      </div>
+    </div>
+
+    <button class="btn-primary" style="margin-top:1.5rem;padding:.9rem 3rem;" onclick="submitFeedback()">Submit Feedback ✦</button>
+    <div class="success-msg" id="feedbackSuccess">
+      <p>✓ Thank you so much for your feedback! Washa reads every single one. 💛 Your kind words make all the difference.</p>
+    </div>
+  </div>
+  <footer>
+    <div><h4>Washa's <span>Mini Closet</span></h4><p class="footer-tagline">Gaborone, Botswana.</p></div>
+    <div><div class="footer-col-head">Shop</div><ul><li><a href="#" onclick="showPage('products')">Browse Products</a></li></ul></div>
+    <div><div class="footer-col-head">Help</div><ul><li><a href="#" onclick="showPage('contact')">Contact</a></li></ul></div>
+    <div></div>
+  </footer>
+  <div class="footer-bottom"><p>© 2025 Washa's Mini Closet</p><p>Botswana only</p></div>
+</div>
+
+<!-- ══════ CONTACT ══════ -->
+<div class="page" id="page-contact">
+  <div class="contact-page">
+    <div class="contact-layout">
+      <div class="contact-info">
+        <h1>Get in <em>Touch</em></h1>
+        <p>Have a question about sizing, delivery, or want to check if an item is available? Washa is always happy to hear from you. Reach out on any of the channels below.</p>
+        <div class="contact-detail">
+          <div class="c-item"><div class="c-icon">📍</div><div class="c-text"><h5>Location</h5><p>Gaborone, Botswana<br><small style="opacity:.5;">Delivering across Botswana</small></p></div></div>
+          <div class="c-item"><div class="c-icon">📱</div><div class="c-text"><h5>WhatsApp / Call</h5><p>+267 7X XXX XXX<br><small style="opacity:.5;">Mon–Sat, 8am – 6pm</small></p></div></div>
+          <div class="c-item"><div class="c-icon">✉️</div><div class="c-text"><h5>Email</h5><p>washas@email.co.bw</p></div></div>
+          <div class="c-item"><div class="c-icon">🕐</div><div class="c-text"><h5>Response Time</h5><p>Usually within a few hours on WhatsApp. Emails within 24 hours.</p></div></div>
+        </div>
+        <div class="social-row">
+          <a class="social-btn" href="#" title="Instagram">📸</a>
+          <a class="social-btn" href="#" title="WhatsApp">💬</a>
+          <a class="social-btn" href="#" title="Facebook">👤</a>
+          <a class="social-btn" href="#" title="TikTok">🎵</a>
+        </div>
+      </div>
+      <div class="contact-form-wrap">
+        <h3>Send a Message</h3>
+        <div style="display:flex;flex-direction:column;gap:.9rem;">
+          <div class="field"><label>Your Name</label><input type="text" placeholder="e.g. Mpho"></div>
+          <div class="field"><label>Phone / WhatsApp</label><input type="tel" placeholder="+267 7X XXX XXX"></div>
+          <div class="field"><label>Email (optional)</label><input type="email" placeholder="your@email.com"></div>
+          <div class="field"><label>Subject</label>
+            <select>
+              <option>Product Enquiry</option>
+              <option>Order Status</option>
+              <option>Delivery Question</option>
+              <option>Returns & Exchanges</option>
+              <option>Sizing Help</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="field"><label>Message</label><textarea placeholder="How can Washa help you?" style="min-height:110px;"></textarea></div>
+          <button class="btn-primary" onclick="submitContact()">Send Message ✦</button>
+          <div class="success-msg" id="contactSuccess">
+            <p>✓ Message sent! Washa will get back to you on WhatsApp or email very soon. 💛</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer>
+    <div><h4>Washa's <span>Mini Closet</span></h4><p class="footer-tagline">Curated fashion for the modern Motswana woman.</p></div>
+    <div><div class="footer-col-head">Shop</div><ul><li><a href="#" onclick="showPage('products')">All Products</a></li><li><a href="#" onclick="showPage('cart')">Cart</a></li></ul></div>
+    <div><div class="footer-col-head">Info</div><ul><li><a href="#" onclick="showPage('about')">About</a></li><li><a href="#" onclick="showPage('order')">Order</a></li></ul></div>
+    <div><div class="footer-col-head">Connect</div><ul><li><a href="#">Instagram</a></li><li><a href="#">WhatsApp</a></li><li><a href="#">Facebook</a></li></ul></div>
+  </footer>
+  <div class="footer-bottom"><p>© 2025 Washa's Mini Closet · Gaborone, Botswana</p><p>Selling in Botswana only</p></div>
+</div>
+
+<script>
+// ── CART STATE ──
+let cart = [];
+
+// ── PAGE NAVIGATION ──
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  document.querySelectorAll('.nav-links a[id^="nav-"]').forEach(a => a.classList.remove('active'));
+  const navEl = document.getElementById('nav-' + id);
+  if (navEl) navEl.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (id === 'cart') renderCart();
+}
+
+// ── MOBILE MENU ──
+function toggleMobileMenu() {
+  const m = document.getElementById('mobileMenu');
+  m.style.display = m.style.display === 'flex' ? 'none' : 'flex';
+}
+
+// ── NAV SCROLL ──
+window.addEventListener('scroll', () => {
+  document.getElementById('mainNav').classList.toggle('scrolled', window.scrollY > 20);
+});
+
+// ── CART ──
+function addToCart(name, price) {
+  const existing = cart.find(i => i.name === name);
+  if (existing) { existing.qty++; }
+  else { cart.push({ name, price, qty: 1 }); }
+  updateCartBadge();
+  showToast('Added: ' + name);
+}
+
+function updateCartBadge() {
+  const total = cart.reduce((s, i) => s + i.qty, 0);
+  document.getElementById('cartBadge').textContent = total;
+}
+
+function renderCart() {
+  const container = document.getElementById('cartItems');
+  const empty = document.getElementById('cartEmpty');
+  container.innerHTML = '';
+  if (cart.length === 0) { empty.style.display = 'block'; updateSummary(0); return; }
+  empty.style.display = 'none';
+  let subtotal = 0;
+  cart.forEach((item, idx) => {
+    const priceNum = parseInt(item.price.replace('P ','').replace('P',''));
+    subtotal += priceNum * item.qty;
+    const colors = ['linear-gradient(160deg,#c0613a,#8b3a2a)','linear-gradient(160deg,#2d2520,#5c4030)','linear-gradient(160deg,#d4a574,#c49060)','linear-gradient(160deg,#8b3a6a,#5c2040)'];
+    const div = document.createElement('div');
+    div.className = 'cart-item';
+    div.innerHTML = `
+      <div class="cart-item-img"><div style="width:100%;height:100%;background:${colors[idx%colors.length]};display:flex;align-items:center;justify-content:center;font-size:2rem;">👗</div></div>
+      <div class="cart-item-info">
+        <h4>${item.name}</h4>
+        <p>${item.price} each</p>
+        <div class="qty-row">
+          <button class="qty-btn" onclick="changeQty(${idx},-1)">−</button>
+          <span class="qty-num">${item.qty}</span>
+          <button class="qty-btn" onclick="changeQty(${idx},1)">+</button>
+        </div>
+      </div>
+      <div class="cart-item-price">
+        <div class="price">P ${priceNum * item.qty}</div>
+        <button class="remove-btn" onclick="removeItem(${idx})">Remove</button>
+      </div>`;
+    container.appendChild(div);
+  });
+  updateSummary(subtotal);
+}
+
+function changeQty(idx, delta) {
+  cart[idx].qty = Math.max(1, cart[idx].qty + delta);
+  updateCartBadge(); renderCart();
+}
+function removeItem(idx) {
+  cart.splice(idx, 1);
+  updateCartBadge(); renderCart();
+}
+function updateSummary(sub) {
+  document.getElementById('cartSubtotal').textContent = 'P ' + sub;
+  document.getElementById('cartTotal').textContent = 'P ' + (sub + (sub > 0 ? 50 : 0));
+}
+
+// ── PRODUCT FILTER ──
+function filterCat(btn, cat) {
+  document.querySelectorAll('.cat-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('#productsGrid .prod-card').forEach(card => {
+    const cats = card.dataset.cat || '';
+    card.style.display = (cat === 'all' || cats.includes(cat)) ? '' : 'none';
+  });
+}
+
+// ── PAYMENT SELECT ──
+function selectPay(el) {
+  document.querySelectorAll('.pay-option').forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+}
+
+// ── STARS ──
+let currentRating = 0;
+const ratingLabels = ['','Terrible 😟','Not great 😕','OK 😐','Good 😊','Excellent! 🌟'];
+function rateStar(val) {
+  currentRating = val;
+  document.querySelectorAll('.star').forEach((s, i) => {
+    s.classList.toggle('active', i < val);
+  });
+  document.getElementById('ratingLabel').textContent = ratingLabels[val];
+}
+
+// ── TAG TOGGLE ──
+function toggleTag(el) { el.classList.toggle('selected'); }
+
+// ── FORM SUBMITS ──
+function submitOrder() {
+  document.getElementById('orderSuccess').classList.add('show');
+  window.scrollTo({top:999999,behavior:'smooth'});
+}
+function submitFeedback() {
+  document.getElementById('feedbackSuccess').classList.add('show');
+  window.scrollTo({top:999999,behavior:'smooth'});
+}
+function submitContact() {
+  document.getElementById('contactSuccess').classList.add('show');
+}
+
+// ── TOAST ──
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  document.getElementById('toastMsg').textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2800);
+}
+</script>
+</body>
+</html>
